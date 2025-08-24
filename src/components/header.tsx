@@ -1,11 +1,27 @@
-type Theme = "DARK" | "LIGTH";
+interface HeaderProps {
+  theme: string,
+  onThemeSwitch: () => void
+};
 
-export default function Header(props:  {theme: Theme}) {
-  console.log(props.theme);
+export default function Header(props: HeaderProps) {
+  const {theme, onThemeSwitch} = props;
+
+  let themeLabel
+  switch (theme) {
+    case "dark":
+      themeLabel = (<p>{"dark"}</p>)
+      break;
+    case "light":
+      themeLabel = (<p>{"light"}</p>)
+      break;
+    default:
+      themeLabel = (<p>{"theme switcher"}</p>)
+  };
+
   return (
     <header>
       <p>devfinder</p>
-      <p>{props.theme}</p>
+      <button onClick={onThemeSwitch}>{themeLabel}</button>
     </header>
   )
 }
